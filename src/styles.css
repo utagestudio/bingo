@@ -620,6 +620,11 @@ input:disabled {
   color: var(--muted-text);
 }
 
+.editor-panel__shuffle:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
 .editor-panel__arrange-toggle[aria-pressed="true"] {
   color: var(--cell-text);
   background: color-mix(in srgb, var(--marked), var(--surface) 64%);

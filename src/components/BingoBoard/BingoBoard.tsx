@@ -17,6 +17,7 @@ type BingoBoardProps = {
   cells: BingoCell[];
   visualStatuses: Record<string, CellVisualStatus>;
   arrangeMode: boolean;
+  isShuffling: boolean;
   cellFontScale: number;
   onReorder: (activeCellId: string, overCellId: string) => void;
   onAdvanceCell: (cell: BingoCell) => void;
@@ -52,6 +53,7 @@ export function BingoBoard({
   cells,
   visualStatuses,
   arrangeMode,
+  isShuffling,
   cellFontScale,
   onReorder,
   onAdvanceCell,
@@ -64,7 +66,7 @@ export function BingoBoard({
   } as CSSProperties;
 
   function handleDragEnd(event: DragEndEvent) {
-    if (!arrangeMode || !event.over || event.active.id === event.over.id) {
+    if (!arrangeMode || isShuffling || !event.over || event.active.id === event.over.id) {
       return;
     }
 
@@ -72,11 +74,16 @@ export function BingoBoard({
   }
 
   return (
-    <DndContext collisionDetection={findDropTarget} onDragEnd={handleDragEnd}>
+    <DndContext
+      key={isShuffling ? "shuffling" : "ready"}
+      collisionDetection={findDropTarget}
+      onDragEnd={handleDragEnd}
+    >
       <section
         className="bingo-board"
         style={boardStyle}
         aria-label="Bingo board"
+        inert={isShuffling}
       >
         {cells.map((cell) => (
           <BoardCell
@@ -84,6 +91,7 @@ export function BingoBoard({
             cell={cell}
             visualStatus={visualStatuses[cell.id] ?? "normal"}
             arrangeMode={arrangeMode}
+            dragDisabled={isShuffling}
             fontSize={scaledFontSize}
             maxLines={maxLines}
             onAdvanceCell={onAdvanceCell}

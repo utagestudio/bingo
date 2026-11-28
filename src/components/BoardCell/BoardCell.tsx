@@ -7,6 +7,7 @@ type BoardCellProps = {
   cell: BingoCell;
   visualStatus: CellVisualStatus;
   arrangeMode: boolean;
+  dragDisabled: boolean;
   fontSize: number;
   maxLines: number;
   onAdvanceCell: (cell: BingoCell) => void;
@@ -17,12 +18,13 @@ export function BoardCell({
   cell,
   visualStatus,
   arrangeMode,
+  dragDisabled,
   fontSize,
   maxLines,
   onAdvanceCell,
   onDecrementCell,
 }: BoardCellProps) {
-  const dndEnabled = arrangeMode && cell.type === "item";
+  const dndEnabled = arrangeMode && !dragDisabled && cell.type === "item";
   const {
     attributes,
     listeners,
@@ -79,6 +81,7 @@ export function BoardCell({
   return (
     <div
       className="board-cell-slot"
+      data-item-slot={cell.type === "item" ? cell.id : undefined}
       ref={setDroppableRef}
       data-drag-active={Boolean(active)}
       data-drag-source={isDragging}

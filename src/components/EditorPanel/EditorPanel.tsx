@@ -12,6 +12,7 @@ type EditorPanelProps = {
   onRawInputChange: (rawInput: string) => void;
   onArrangeModeChange: (arrangeMode: boolean) => void;
   onShuffle: () => void;
+  shuffleDisabled: boolean;
   onClearMarks: () => void;
   onResetBoard: () => void;
 };
@@ -28,6 +29,7 @@ export function EditorPanel({
   onRawInputChange,
   onArrangeModeChange,
   onShuffle,
+  shuffleDisabled,
   onClearMarks,
   onResetBoard,
 }: EditorPanelProps) {
@@ -52,6 +54,7 @@ export function EditorPanel({
         <button
           className="editor-panel__shuffle"
           type="button"
+          disabled={shuffleDisabled}
           onClick={onShuffle}
         >
           {t("shuffle")}
