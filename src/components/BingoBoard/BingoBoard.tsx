@@ -1,13 +1,23 @@
-import { DndContext, type DragEndEvent, closestCenter } from "@dnd-kit/core";
+import {
+  DndContext,
+  pointerWithin,
+  rectIntersection,
+  type CollisionDetection,
+  type DragEndEvent,
+} from "@dnd-kit/core";
 import type { CSSProperties } from "react";
 import type { BingoCell, CellVisualStatus } from "../../types/bingo";
 import { BoardCell } from "../BoardCell/BoardCell";
+
+const findDropTarget: CollisionDetection = (args) =>
+  args.pointerCoordinates ? pointerWithin(args) : rectIntersection(args);
 
 type BingoBoardProps = {
   boardSize: number;
   cells: BingoCell[];
   visualStatuses: Record<string, CellVisualStatus>;
   arrangeMode: boolean;
+  isShuffling: boolean;
   cellFontScale: number;
   onReorder: (activeCellId: string, overCellId: string) => void;
   onAdvanceCell: (cell: BingoCell) => void;
@@ -43,6 +53,7 @@ export function BingoBoard({
   cells,
   visualStatuses,
   arrangeMode,
+  isShuffling,
   cellFontScale,
   onReorder,
   onAdvanceCell,
@@ -55,7 +66,7 @@ export function BingoBoard({
   } as CSSProperties;
 
   function handleDragEnd(event: DragEndEvent) {
-    if (!event.over || event.active.id === event.over.id) {
+    if (!arrangeMode || isShuffling || !event.over || event.active.id === event.over.id) {
       return;
     }
 
@@ -63,11 +74,16 @@ export function BingoBoard({
   }
 
   return (
-    <DndContext collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+    <DndContext
+      key={isShuffling ? "shuffling" : "ready"}
+      collisionDetection={findDropTarget}
+      onDragEnd={handleDragEnd}
+    >
       <section
         className="bingo-board"
         style={boardStyle}
         aria-label="Bingo board"
+        inert={isShuffling}
       >
         {cells.map((cell) => (
           <BoardCell
@@ -75,6 +91,7 @@ export function BingoBoard({
             cell={cell}
             visualStatus={visualStatuses[cell.id] ?? "normal"}
             arrangeMode={arrangeMode}
+            dragDisabled={isShuffling}
             fontSize={scaledFontSize}
             maxLines={maxLines}
             onAdvanceCell={onAdvanceCell}

@@ -8,6 +8,7 @@ import { Toolbar } from "./components/Toolbar/Toolbar";
 import { createTranslator } from "./lib/i18n";
 import { getCellVisualStatuses, getLineStatuses } from "./lib/lineStatus";
 import { useAppState } from "./hooks/useAppState";
+import { useShuffleAnimation } from "./hooks/useShuffleAnimation";
 
 export function App() {
   const {
@@ -42,6 +43,11 @@ export function App() {
   );
   const visibleControls = !overlayMode;
   const arrangeMode = state.arrangeMode && !overlayMode;
+  const { stageRef, isShuffling, shuffle } = useShuffleAnimation(
+    state.activeBoardId,
+    activeBoard.layout,
+    shuffleBoard,
+  );
 
   return (
     <DisplayShell
@@ -83,12 +89,13 @@ export function App() {
           />
         ) : null}
         <div className="workspace">
-          <div className="board-stage">
+          <div className="board-stage" ref={stageRef}>
             <BingoBoard
               boardSize={boardSize}
               cells={activeBoard.layout}
               visualStatuses={visualStatuses}
               arrangeMode={arrangeMode}
+              isShuffling={isShuffling}
               cellFontScale={activeBoard.appearance.cellFontScale}
               onReorder={reorderCells}
               onAdvanceCell={advanceCell}
@@ -107,7 +114,8 @@ export function App() {
               onBoardNameChange={updateBoardName}
               onRawInputChange={updateRawInput}
               onArrangeModeChange={setArrangeMode}
-              onShuffle={shuffleBoard}
+              shuffleDisabled={isShuffling}
+              onShuffle={shuffle}
               onClearMarks={clearActiveBoardMarks}
               onResetBoard={resetActiveBoard}
             />

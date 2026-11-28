@@ -20,8 +20,8 @@ Primary requirements are documented in [SPEC.md](./SPEC.md).
 - Support Japanese and English UI text.
 - Support light and dark themes, with light as the default.
 - Support per-board bingo cell font size scaling with a range control.
-- Include a localized Faaast Penguin bingo sample as the default Board 1 state.
-- Keep Board 1 default title localized as `Faaast Penguin （サンプル）` or `Faaast Penguin (Sample)`.
+- Include a localized stream bingo sample as the default Board 1 state.
+- Keep Board 1 default title localized as `配信ビンゴ（サンプル）` or `Stream Bingo (Sample)`.
 - Auto-save state to LocalStorage.
 - Restore saved state after reload.
 - Support up to 3 saved boards and one-click board switching.
@@ -191,9 +191,8 @@ This behavior should be covered by unit tests.
 
 Default boards:
 
-- Board 1 should initialize as a localized Faaast Penguin bingo sample with 24 item cells and one centered Free Space.
-- The Faaast Penguin sample should make Tour 1st-3rd count cells at `x3`, Activity 1st-3rd count cells at `x5`, and no-knockout-fall finish a count cell at `x10`.
-- In the English Faaast Penguin sample, translate Japanese `スペシャル` as `Ultimate Ride`.
+- Board 1 should initialize as a localized stream bingo sample with 24 item cells and one centered Free Space.
+- The stream sample should include count cells for new subscriptions (`x5`) and stream likes (`x10`), alongside chat interactions and stream milestones.
 - Board 2 and Board 3 should initialize as empty boards.
 - Resetting the active board should recreate that board's default for the current locale.
 - Existing saved LocalStorage should take precedence over changed defaults until the user explicitly resets.
