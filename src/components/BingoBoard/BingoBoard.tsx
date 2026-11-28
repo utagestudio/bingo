@@ -1,7 +1,16 @@
-import { DndContext, type DragEndEvent, closestCenter } from "@dnd-kit/core";
+import {
+  DndContext,
+  pointerWithin,
+  rectIntersection,
+  type CollisionDetection,
+  type DragEndEvent,
+} from "@dnd-kit/core";
 import type { CSSProperties } from "react";
 import type { BingoCell, CellVisualStatus } from "../../types/bingo";
 import { BoardCell } from "../BoardCell/BoardCell";
+
+const findDropTarget: CollisionDetection = (args) =>
+  args.pointerCoordinates ? pointerWithin(args) : rectIntersection(args);
 
 type BingoBoardProps = {
   boardSize: number;
@@ -55,7 +64,7 @@ export function BingoBoard({
   } as CSSProperties;
 
   function handleDragEnd(event: DragEndEvent) {
-    if (!event.over || event.active.id === event.over.id) {
+    if (!arrangeMode || !event.over || event.active.id === event.over.id) {
       return;
     }
 
@@ -63,7 +72,7 @@ export function BingoBoard({
   }
 
   return (
-    <DndContext collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+    <DndContext collisionDetection={findDropTarget} onDragEnd={handleDragEnd}>
       <section
         className="bingo-board"
         style={boardStyle}
